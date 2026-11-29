@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "postgres-excel-reconciler"
+version = "1.0.0"
+description = "Configurable PostgreSQL and Excel record reconciliation with detailed Excel reports."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.1", "SQLAlchemy>=2.0", "psycopg[binary]>=3.1", "openpyxl>=3.1", "PyYAML>=6.0", "python-dotenv>=1.0"]
+
+[project.scripts]
+reconcile = "reconciler.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

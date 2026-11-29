@@ -1,0 +1,41 @@
+database:
+  # Prefer DATABASE_URL in .env. This field is optional.
+  url_env: DATABASE_URL
+  # SQL SELECT only. Use named parameters :start_date, etc. if needed.
+  query: |
+    SELECT customer_id, email, full_name, balance, updated_at
+    FROM public.customers
+    ORDER BY customer_id
+  parameters: {}
+
+excel:
+  file: ./input/source.xlsx
+  sheet_name: Customers  # use 0 for the first sheet
+  # Optional mapping from database column name to Excel column name.
+  column_mapping: {}
+
+comparison:
+  # One or more columns that uniquely identify a record. Names refer to DB columns.
+  key_columns: [customer_id]
+  # Columns to compare; omit or use [] to compare all common non-key columns.
+  compare_columns: []
+  # Optional subset of columns used to detect repeated values within each source.
+  # Empty means detect duplicate keys.
+  duplicate_columns: []
+  case_sensitive: false
+  trim_whitespace: true
+  treat_empty_as_null: true
+  # Tolerances are applied to numeric differences by column, e.g. {balance: 0.01}.
+  numeric_tolerances: {}
+  # Datetime values compare after conversion to UTC and rounding to this precision.
+  datetime_precision: seconds
+
+report:
+  output: ./reports/reconciliation_report.xlsx
+  title: PostgreSQL vs Excel Reconciliation
+  include_source_rows: true
+
+logging:
+  level: INFO
+  file: ./logs/reconciliation.log
+
